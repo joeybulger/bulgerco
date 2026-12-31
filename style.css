@@ -21,3 +21,52 @@
 @media(max-width:600px){.chart{overflow-x:auto;overscroll-behavior-x:contain}.chart-bar{flex:1 0 46px}.chart-bar .bar-amount{font-size:9px}}
 /* Avoid navigation lockout if scripting is unavailable. */
 @media(max-width:870px){body:not(.js-ready) .nav{display:flex;position:static;max-height:none;flex-direction:row;flex-wrap:wrap;padding:0;gap:12px;border:0}body:not(.js-ready) .site-header{flex-wrap:wrap;position:relative}body:not(.js-ready) .menu-toggle{display:none}}
+
+/* V1.1 / Core competencies, contract credentials and organizational links */
+.cap-grid-v11{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:1px;background:transparent;border:0}
+.cap-grid-v11 .capability{border:1px solid var(--line);min-width:0}
+.cap-grid-v11 .capability summary{display:flex;flex-direction:column;gap:13px;align-items:flex-start;justify-content:flex-start;padding:25px 23px;min-height:260px}
+.cap-grid-v11 .capability summary h3{font-size:clamp(17px,1.55vw,24px);line-height:1.15;letter-spacing:-.02em;text-transform:uppercase;margin:0;color:var(--ink)}
+.cap-grid-v11 .capability summary p{font-size:14px;line-height:1.6}
+.cap-category{display:inline-block;font:700 10px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;padding:6px 9px}
+.cap-cyber{color:#b6a7d8;background:#292439}
+.cap-engineering{color:#b8c9d9;background:#26333d}
+.cap-modernization{color:#8fc8b7;background:#203a35}
+.cap-assessment{color:var(--gold);background:#393222}
+.cap-toggle{display:inline-flex;padding:7px 12px;margin-top:auto;align-items:center;color:var(--gold);border:1px solid var(--gold-dark);font:700 10px/1.5 var(--mono);letter-spacing:.12em;white-space:nowrap}
+.cap-toggle:before{content:"+ DETAILS"}
+.capability[open] .cap-toggle:before{content:"− DETAILS"}
+.cap-grid-v11 .cap-detail{padding:0 23px 23px;font-size:14px;line-height:1.65}
+.cap-grid-v11 .cap-detail strong{color:var(--ink);font-weight:700}
+.cap-grid-v11 .capability summary:hover .cap-toggle{border-color:var(--gold);background:#38362b}
+.contract-vehicles{align-items:start;gap:32px}
+.vehicle-card{min-width:0}
+.gsa-mark-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:19px}
+.gsa-mark{display:block;width:clamp(170px,19vw,220px);height:auto;max-width:100%}
+.contract-number{display:flex;flex-direction:column;gap:4px;font:12px/1.45 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+.contract-number strong{font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+.compliance-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center;border-top:1px solid var(--line);margin-top:38px;padding-top:30px}
+.compliance-card h3{font-size:clamp(26px,3vw,42px);line-height:1.1;margin-bottom:9px}
+.certificate-subtitle{font:700 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:16px}
+.certificate-dates{display:flex;flex-wrap:wrap;gap:20px 35px;padding:0;margin:20px 0}
+.certificate-dates dt{font:10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+.certificate-dates dd{font-size:14px;color:var(--ink);margin:4px 0 0}
+.certificate-scope{margin:16px 0 0;font-size:12px}
+.certificate-preview{display:block;border:1px solid var(--line);background:var(--bg);transition:border-color .2s;max-width:500px}
+.certificate-preview:hover{border-color:var(--gold)}
+.certificate-preview img{width:100%;height:auto}
+.certificate-preview span{display:block;padding:9px 12px;font:10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+.partners-section{margin-top:44px;padding-top:29px;border-top:1px solid var(--line)}
+.partners-section h3{font-size:clamp(24px,3vw,39px);line-height:1.1;margin-bottom:20px}
+.partners-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px}
+.partner-tile{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:126px;padding:22px;background:#202421;border:1px solid var(--line);transition:background .2s,border-color .2s}
+.partner-tile:hover,.partner-tile:focus-visible{background:#35362d;border-color:var(--gold)}
+.partner-tile img{width:auto;height:auto;max-width:100%;max-height:69px;object-fit:contain}
+.partner-arrow{position:absolute;right:10px;top:7px;font:14px var(--mono);color:var(--faint)}
+.partner-tile:hover .partner-arrow{color:var(--gold)}
+@media(min-width:871px) and (max-width:1160px){.cap-grid-v11{grid-template-columns:repeat(2,minmax(0,1fr))}.cap-grid-v11 .capability summary{min-height:238px}}
+@media(max-width:870px){.cap-grid-v11{grid-template-columns:repeat(2,minmax(0,1fr))}.cap-grid-v11 .capability summary{min-height:240px}.compliance-card{grid-template-columns:1fr}.partners-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.partner-tile{min-height:110px}.certificate-preview{max-width:100%}}
+@media(max-width:600px){.cap-grid-v11{grid-template-columns:1fr}.cap-grid-v11 .capability summary{min-height:0;padding:21px 18px}.cap-grid-v11 .cap-detail{padding:0 18px 20px}.cap-grid-v11 .capability summary h3{font-size:21px}.cap-toggle{margin-top:3px}.partner-tile{min-height:96px;padding:17px 13px}.partner-tile img{max-height:58px}.gsa-mark{width:205px}}
+@media(min-width:1161px){.cap-grid-v11 .capability summary{min-height:300px}}
+@media(min-width:701px) and (max-width:1160px){.cap-grid-v11 .capability summary{min-height:285px}}
+@media(max-width:700px){.cap-grid-v11{grid-template-columns:1fr}.cap-grid-v11 .capability summary{min-height:0}}
