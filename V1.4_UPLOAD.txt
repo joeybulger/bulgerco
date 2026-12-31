@@ -1,0 +1,11 @@
+BOARHOG V1.4 — INCREMENTAL UPDATE
+Extract ZIP and upload the files into the root of the existing bulgerco.com repository, replacing matching files. Keep all prior files (especially CNAME, images, documents, newsletters, site.js, market.js and content.js). Both domains have independent CNAME files; this package intentionally does not include one.
+ 
+COMMUNITY FEATURES
+The latest feature is in employees.html between the BEGIN/END CURRENT FEATURE comments. An archive copy is in features.html, with a stable article ID and all photos hosted locally. When publishing the next approved feature, retain all prior archive entries and associated images. Add the new article at the top of features.html and replace the current feature article in employees.html, using a unique stable article ID and clearly named images. The archive is all features, including the current one. No JavaScript or external photo service is needed for the feature content. Keep content.js unchanged so any installed newsletter archive stays intact.
+
+The Mike Kohut article and team photos were adapted from the company's public Boarhogians page (https://www.boarhogllc.com/boarhogians). The article retains the accomplishments and professional background; captions name teams rather than individual children. Confirm future photographs and stories have public-release permission.
+
+The four LinkedIn URLs are under each respective leader. The statistics are user-provided as of this update. Feature nominations point to the general Get In Touch section; recruitment remains recruitment@boarhogllc.com.
+
+After GitHub Pages deploys, hard refresh (Ctrl+F5). 
