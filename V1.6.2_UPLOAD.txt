@@ -1,0 +1,5 @@
+BOARHOG V1.6.2 — Homepage metrics update
+
+Upload index.html to the root of the existing bulgerco.com repository, replacing the current index.html. Commit changes and refresh. Requires V1.6.1.
+
+Changed 3 Member-owners to 40+ Employees. Expanded the certification metric to CMMC L2 with Final · C3PAO Assessed beneath it. The certification headline uses a slightly smaller responsive size to fit narrow screens. All other page content, image paths and files are untouched.
