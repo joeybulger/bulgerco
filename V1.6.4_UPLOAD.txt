@@ -1,0 +1,5 @@
+BOARHOG V1.6.4 — incremental update
+
+Upload index.html to the root of the existing bulgerco.com GitHub Pages repository, replacing the existing index.html. Commit the change.
+
+The Photographs from the Field gallery has been removed. The double dry dock photograph replaces the propeller photograph below Core Competencies. The San Diego waterfront at dawn photograph replaces the Portland photograph in Get In Touch. Both images are already included in V1.6. No image uploads or deletions are needed. All other site files remain unchanged.
