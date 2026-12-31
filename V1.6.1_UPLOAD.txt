@@ -1,0 +1,10 @@
+BOARHOG V1.6.1 — INCREMENTAL UPDATE
+Requires the previously uploaded V1.6 site.
+
+Extract and upload index.html and photo-moorestown-cseds.webp to the root of the existing bulgerco.com repository. Replace index.html and commit. No other files need changing or deleting.
+
+The Technical Execution photograph is an exterior view of CSEDS, Moorestown, NJ, extracted from page 26 of NAVSEA's 2018 Year in Review:
+https://www.navsea.navy.mil/Portals/103/2018YIR_Final_1-23-2019_Web.pdf#page=26
+The site includes a visible source credit and a non-endorsement clarification. The source image is archival and modest in resolution.
+
+joeybulger.com is now visible beside Joey Bulger IV's phone, email and LinkedIn links and opens in a new tab. Existing contact photo, CSS, JS, newsletters and DNS configuration remain unchanged.
