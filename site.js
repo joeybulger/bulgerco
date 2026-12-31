@@ -35,22 +35,22 @@
     for(const t of clocks){if(t.el)t.el.textContent=t.timeFormat.format(now);if(t.date)t.date.textContent=t.dateFormat.format(now);}
     const b=businessAge(now);
     if(byId("company-age"))byId("company-age").textContent=b.years+"Y "+String(b.days).padStart(3,"0")+"D";
+    if(byId("years-metric"))byId("years-metric").textContent=b.years+"+";
     if(byId("company-age-clock"))byId("company-age-clock").textContent=clocks[0].timeFormat.format(now)+" PT";
     if(byId("copyright-year"))byId("copyright-year").textContent=b.year;
     if(byId("fiscal-year"))byId("fiscal-year").textContent="FY"+b.fy;
   }
   time();setInterval(time,1000);
-  // BOARHOG V1.5 — word-sized overlays, using the personal site's staggered
+  // BOARHOG V1.6 — subtle word-sized overlays, using the personal site's staggered
   // decoding effect. Original text stays in the layout and accessibility tree.
   // No timers or DOM rewriting persist after an effect completes.
-  const finePointer=matchMedia("(hover: hover) and (pointer: fine)");
   const glyphs="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
   const animations=new Map();
   const hasScrambled=new WeakSet();
   const isGlyph=c=>/[A-Za-z0-9]/.test(c);
   const randomGlyph=()=>glyphs[(Math.random()*glyphs.length)|0];
 
-  function decodeText(el,duration=880,hover=false){
+  function decodeText(el,duration=1050){
     if(reduce.matches||document.hidden||animations.has(el)||!el.getClientRects().length)return;
     // Do not overlap an animation on an ancestor/descendant.
     for(const owner of animations.keys())if(owner.contains(el)||el.contains(owner))return;
@@ -74,7 +74,7 @@
         wrap.className="bh-decode-word";
         original.className="bh-decode-original";original.textContent=word;
         visual.className="bh-decode-visual";visual.setAttribute("aria-hidden","true");
-        visual.textContent=Array.from(word,c=>isGlyph(c)?randomGlyph():c).join("");
+        visual.textContent=word;
         wrap.append(original,visual);run.append(wrap);pieces.push({word,wrap,visual});
       }
       if(run.childNodes.length){node.replaceWith(run);replacements.push({run,node});}
@@ -93,18 +93,19 @@
     function paint(now){
       const elapsed=now-start;
       if(elapsed>=duration||reduce.matches||document.hidden||!el.isConnected){finish();return;}
-      if(now-last>=52){
+      if(now-last>=70){
         last=now;
-        // A short per-word stagger, as on joeybulger.com. A hover is quick;
-        // on scroll the longer left-to-right resolution feels more deliberate.
-        const progress=Math.max(0,elapsed/duration);
-        const count=Math.max(1,pieces.length-1);
-        for(let i=0;i<pieces.length;i++){
-          const {word,visual,wrap}=pieces[i];
-          const amount=Math.max(0,Math.min(1,progress*1.25-(i/count)*.22));
-          const resolved=Math.floor(word.length*amount);
-          if(resolved>=word.length){wrap.classList.add("bh-decode-resolved");continue;}
-          visual.textContent=Array.from(word,(c,j)=>isGlyph(c)&&j>=resolved?randomGlyph():c).join("");
+        // Only a small moving window of glyphs changes, leaving the title legible.
+        const progress=Math.max(0,Math.min(1,elapsed/duration));
+        const total=pieces.reduce((sum,p)=>sum+p.word.length,0);
+        const position=progress*(total+5)-2;
+        let startIndex=0;
+        for(const piece of pieces){
+          const {word,visual,wrap}=piece;
+          const offset=startIndex;
+          startIndex+=word.length;
+          if(position>startIndex+2){wrap.classList.add("bh-decode-resolved");continue;}
+          visual.textContent=Array.from(word,(c,j)=>isGlyph(c)&&Math.abs(offset+j-position)<2.4?randomGlyph():c).join("");
         }
       }
       state.frame=requestAnimationFrame(paint);
@@ -114,9 +115,8 @@
 
   // Static headings and labels only. Dynamic market figures, clocks, body copy,
   // links' destinations, menu state, and the careers control remain functional.
-  const introSelector="header .wordmark, header nav a, .hero h1, .hero .eyebrow, .hero .lead";
-  const revealSelector="main h1:not(.hero h1), main h2, main h3, main .eyebrow:not(.hero .eyebrow), main .cap-category, main .section-head .lead";
-  const hoverSelector="header .wordmark, header nav a, main .button, main h1, main h2, main h3, main .eyebrow, main .cap-category";
+  const introSelector=".hero h1";
+  const revealSelector="main h1:not(.hero h1), #capabilities h2, #experience h2, #careers h2, #leadership h2, #contact h2, #resources-heading, #partners-heading, .market-header h3, #community-heading, #newsletters h2";
   const getTargets=selector=>Array.from(document.querySelectorAll(selector));
   function revealOnce(el,duration){
     if(hasScrambled.has(el)||reduce.matches||document.hidden||!el.getClientRects().length)return;
@@ -124,26 +124,15 @@
   }
   function startDecrypt(){
     if(reduce.matches)return;
-    for(const el of getTargets(introSelector)){
-      const duration=el.matches("header nav a")?720:el.matches(".hero h1, .hero .lead")?1450:880;
-      revealOnce(el,duration);
-    }
+    for(const el of getTargets(introSelector))revealOnce(el,1800);
     if("IntersectionObserver" in window){
       const observer=new IntersectionObserver(entries=>{
         for(const entry of entries)if(entry.isIntersecting&&!reduce.matches&&!document.hidden){
-          revealOnce(entry.target,880);observer.unobserve(entry.target);
+          revealOnce(entry.target,entry.target.matches("h1")?1800:1050);observer.unobserve(entry.target);
         }
       },{threshold:.22});
       for(const el of getTargets(revealSelector))observer.observe(el);
-    }else for(const el of getTargets(revealSelector))revealOnce(el,880);
-    for(const el of getTargets(hoverSelector)){
-      el.addEventListener("pointerenter",()=>{if(finePointer.matches)decodeText(el,el.matches("header nav a, main .button")?360:520,true);});
-      if(el.matches("header a, main .button"))el.addEventListener("focus",()=>decodeText(el,360,true));
-    }
-    // The mobile navigation may be hidden at load, so animate when opened.
-    menu?.addEventListener("click",()=>{
-      if(nav?.classList.contains("open"))for(const el of nav.querySelectorAll("a"))revealOnce(el,720);
-    });
+    }else for(const el of getTargets(revealSelector))revealOnce(el,1050);
   }
   // Stop promptly when a tab goes to the background, or the visitor changes
   // accessibility preferences mid-animation. All original text is restored.
@@ -152,9 +141,20 @@
   reduce.addEventListener?.("change",()=>{if(reduce.matches)stopDecoding();});
   startDecrypt();
   const progress=byId("scroll-progress"),hero=document.querySelector(".hero"),photo=document.querySelector(".hero-photo");
+  const homeNav=document.body.dataset.page==="home"?Array.from(nav?.querySelectorAll("a[href^='index.html#']")||[]).map(a=>({a,section:byId(a.getAttribute("href").split("#")[1])})).filter(x=>x.section):[];
+  function updateActiveNav(){
+    if(!homeNav.length)return;
+    const header=document.querySelector(".site-header");
+    const line=(header?.getBoundingClientRect().height||76)+65;
+    let active=null;
+    for(const pair of homeNav)if(pair.section.getBoundingClientRect().top<=line)active=pair;
+    if(scrollY+innerHeight>=document.documentElement.scrollHeight-4&&scrollY>0)active=homeNav[homeNav.length-1];
+    for(const pair of homeNav){if(pair===active)pair.a.setAttribute("aria-current","location");else pair.a.removeAttribute("aria-current");}
+  }
   let queued=false;
   function scrollUpdate(){
     queued=false;
+    updateActiveNav();
     const max=document.documentElement.scrollHeight-innerHeight;
     if(progress)progress.style.transform="scaleX("+Math.max(0,Math.min(1,max>0?scrollY/max:0))+")";
     if(photo&&hero&&!reduce.matches&&innerWidth>870){

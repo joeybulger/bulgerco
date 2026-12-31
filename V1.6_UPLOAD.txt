@@ -1,0 +1,19 @@
+BOARHOG V1.6 — INCREMENTAL GITHUB PAGES UPDATE
+
+1. Extract the ZIP.
+2. Open the existing bulgerco.com GitHub repository, not JoeyBulger's personal repository.
+3. Upload every extracted file to the ROOT of that repository. Replace matching filenames, commit changes.
+4. Do not delete other files. Keep the existing CNAME, content.js, market.js, certification and capability PDFs, leadership portraits, newsletters, maps and existing graphics.
+5. When GitHub Pages finishes deploying, hard refresh (Ctrl+F5). CSS and JS are cache-busted with v=1.6.
+
+V1.6:
+- Cleaner cool navy, steel-blue and gold theme; company emblem on every navigation bar and in the main hero.
+- Hero uses Mayport photo; company photography throughout, opt-in photo gallery, scenic divider. All new images included, no separate photo upload required. The timelapse is not included (video not supplied yet).
+- Main title decodes over 1.8 seconds; limited one-time scroll-triggered heading animation, no hover re-scrambling. Active section indicator, clipped gold Careers button, responsive layout and reduced-motion support.
+- Acquisition resources grouped under Capabilities, including GSA MAS and SeaPort information, existing document downloads and certification preview.
+- At-a-glance company metrics, careers community feature preview, and certification emblem on Current Employees.
+- Permanent Mike Keary memorial, separate from the current community feature. Remembered for his service; personal medical details omitted.
+- Business inquiries directed to Joseph Bulger III; footer includes NVBDC and CMMC L2 (C3PAO Assessed).
+- No paid services, data collection additions, domain changes or new external script dependencies.
+
+Review photographs and memorial wording for public release; noindex/nofollow remains enabled on the staging site and is not access control. The static public site must not receive CUI or sensitive records.
