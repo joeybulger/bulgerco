@@ -1,0 +1,5 @@
+BOARHOG V1.6.3 — Hero logo replacement
+
+Upload index.html and boarhog-hero-shields.webp to the root of the existing bulgerco.com GitHub repository. Replace index.html; keep all existing logo files and other assets. Commit and refresh. Requires previous V1.6.2.
+
+The new transparent shield emblem replaces only the large homepage hero logo below the navigation. All other branding, site content, metrics and photographs remain unchanged.
