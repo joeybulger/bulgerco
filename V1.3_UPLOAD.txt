@@ -1,0 +1,9 @@
+BOARHOG V1.3 — INCREMENTAL UPDATE
+Extract the ZIP, then upload all contents into the ROOT of the existing bulgerco.com GitHub Pages repository. Replace matching files; do not delete existing files, CNAME, market.js, site.js, content.js, earlier photos/certifications, newsletters or their cover images. Retain all files from V1.2.
+
+The V1.3 package contains a local byte-for-byte copy of the current published two-page Boarhog capability statement PDF and original user-supplied historical SeaPort purchase order. Both are available to view/download from the same static site; the old domain is NOT required for these local PDFs. The one-page draft remains marked draft. SeaPort order documentation is presented as historical, not as the current NxG award.
+
+The footer coordinate is the public building-level address point for 2341 Jefferson St, San Diego, California: 32.74921 N, 117.19344 W (SANDAG Address Points, EPSG 4326). Workforce locations are city-level only.
+
+The employee bulletin and newsletter configuration (content.js and underlying documents) is untouched, so the optional V1.2 Newsletter Addon remains in its existing installed state. Continue to post only public-release-approved material. The website remains a static public website with no backend or accounts. 
+After GitHub Pages deploys, hard refresh the site (Ctrl+F5) to load versioned assets.
