@@ -1,0 +1,9 @@
+BOARHOG V1.5 — INCREMENTAL ANIMATION UPDATE
+
+Upload these files to the root of the existing bulgerco.com repository, replacing matching filenames. Keep all other files, including CNAME, content.js, market.js, all photos, PDFs, and newsletters.
+
+V1.5 uses the same style of word-level, width-preserving decrypt effect developed for JoeyBulger.com. Intro items decode on load, main headings/subheadings on first view, and labels/navigation/selected buttons again on hover (keyboard focus on navigation and buttons). The animation is decorative; original readable text and links remain intact. Mobile gets scroll/entry animations, but no simulated mouse hover. The gold Careers tab has a continuous low-contrast static scan effect; reduced-motion preferences disable all decorative motion.
+
+Hero headline changed to ENGINEERING / SUPPORT SERVICES / FOR THE FLEET.
+
+Hard refresh after GitHub Pages deploys (Ctrl+F5). Files carry V1.5 CSS/JS query strings for cache invalidation. No domain configuration or newsletter scripts/data are changed.

@@ -40,27 +40,117 @@
     if(byId("fiscal-year"))byId("fiscal-year").textContent="FY"+b.fy;
   }
   time();setInterval(time,1000);
-  // Selective, bounded text animation; accessible and honors reduced motion.
-  function scramble(el){
-    if(reduce.matches)return;
-    if(el.dataset.revealed)return;
-    el.dataset.revealed="1";
-    const text=el.textContent;if(!text.trim())return;
-    const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    const start=performance.now(),duration=480;
-    function step(now){
-      const progress=Math.min(1,(now-start)/duration);
-      if(progress>=1||reduce.matches){el.textContent=text;return;}
-      const resolved=Math.floor(text.length*progress);
-      el.textContent=Array.from(text,(c,i)=>i<resolved||!/[A-Z0-9]/i.test(c)?c:chars[Math.floor(Math.random()*chars.length)]).join("");
-      requestAnimationFrame(step);
+  // BOARHOG V1.5 — word-sized overlays, using the personal site's staggered
+  // decoding effect. Original text stays in the layout and accessibility tree.
+  // No timers or DOM rewriting persist after an effect completes.
+  const finePointer=matchMedia("(hover: hover) and (pointer: fine)");
+  const glyphs="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const animations=new Map();
+  const hasScrambled=new WeakSet();
+  const isGlyph=c=>/[A-Za-z0-9]/.test(c);
+  const randomGlyph=()=>glyphs[(Math.random()*glyphs.length)|0];
+
+  function decodeText(el,duration=880,hover=false){
+    if(reduce.matches||document.hidden||animations.has(el)||!el.getClientRects().length)return;
+    // Do not overlap an animation on an ancestor/descendant.
+    for(const owner of animations.keys())if(owner.contains(el)||el.contains(owner))return;
+    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    while(walker.nextNode()){
+      const n=walker.currentNode;
+      if(n.nodeValue.trim()&&/[A-Za-z0-9]/.test(n.nodeValue)&&
+        !n.parentElement.closest('[aria-hidden="true"],.bh-decode-run,script,style'))nodes.push(n);
     }
-    requestAnimationFrame(step);
+    const replacements=[],pieces=[];
+    for(const node of nodes){
+      // One wrapper per text run preserves flex items (the nav, linked buttons,
+      // and brand) and preserves spaces, nested emphasis and explicit line breaks.
+      const run=document.createElement("span");
+      run.className="bh-decode-run";
+      for(const word of node.nodeValue.split(/(\s+)/)){
+        if(!word)continue;
+        if(!/[A-Za-z0-9]/.test(word)){run.append(word);continue;}
+        const wrap=document.createElement("span"),original=document.createElement("span"),visual=document.createElement("span");
+        wrap.className="bh-decode-word";
+        original.className="bh-decode-original";original.textContent=word;
+        visual.className="bh-decode-visual";visual.setAttribute("aria-hidden","true");
+        visual.textContent=Array.from(word,c=>isGlyph(c)?randomGlyph():c).join("");
+        wrap.append(original,visual);run.append(wrap);pieces.push({word,wrap,visual});
+      }
+      if(run.childNodes.length){node.replaceWith(run);replacements.push({run,node});}
+    }
+    if(!pieces.length)return;
+    const state={frame:0,replacements};
+    animations.set(el,state);
+    const start=performance.now();
+    let last=-Infinity;
+    function finish(){
+      if(state.frame)cancelAnimationFrame(state.frame);
+      replacements.forEach(({run,node})=>{if(run.parentNode)run.replaceWith(node);});
+      animations.delete(el);
+    }
+    state.finish=finish;
+    function paint(now){
+      const elapsed=now-start;
+      if(elapsed>=duration||reduce.matches||document.hidden||!el.isConnected){finish();return;}
+      if(now-last>=52){
+        last=now;
+        // A short per-word stagger, as on joeybulger.com. A hover is quick;
+        // on scroll the longer left-to-right resolution feels more deliberate.
+        const progress=Math.max(0,elapsed/duration);
+        const count=Math.max(1,pieces.length-1);
+        for(let i=0;i<pieces.length;i++){
+          const {word,visual,wrap}=pieces[i];
+          const amount=Math.max(0,Math.min(1,progress*1.25-(i/count)*.22));
+          const resolved=Math.floor(word.length*amount);
+          if(resolved>=word.length){wrap.classList.add("bh-decode-resolved");continue;}
+          visual.textContent=Array.from(word,(c,j)=>isGlyph(c)&&j>=resolved?randomGlyph():c).join("");
+        }
+      }
+      state.frame=requestAnimationFrame(paint);
+    }
+    state.frame=requestAnimationFrame(paint);
   }
-  if(!reduce.matches&&"IntersectionObserver" in window){
-    const observer=new IntersectionObserver(entries=>{for(const x of entries){if(x.isIntersecting){observer.unobserve(x.target);scramble(x.target);}}},{threshold:.35});
-    document.querySelectorAll("[data-scramble]").forEach(el=>observer.observe(el));
+
+  // Static headings and labels only. Dynamic market figures, clocks, body copy,
+  // links' destinations, menu state, and the careers control remain functional.
+  const introSelector="header .wordmark, header nav a, .hero h1, .hero .eyebrow, .hero .lead";
+  const revealSelector="main h1:not(.hero h1), main h2, main h3, main .eyebrow:not(.hero .eyebrow), main .cap-category, main .section-head .lead";
+  const hoverSelector="header .wordmark, header nav a, main .button, main h1, main h2, main h3, main .eyebrow, main .cap-category";
+  const getTargets=selector=>Array.from(document.querySelectorAll(selector));
+  function revealOnce(el,duration){
+    if(hasScrambled.has(el)||reduce.matches||document.hidden||!el.getClientRects().length)return;
+    hasScrambled.add(el);decodeText(el,duration);
   }
+  function startDecrypt(){
+    if(reduce.matches)return;
+    for(const el of getTargets(introSelector)){
+      const duration=el.matches("header nav a")?720:el.matches(".hero h1, .hero .lead")?1450:880;
+      revealOnce(el,duration);
+    }
+    if("IntersectionObserver" in window){
+      const observer=new IntersectionObserver(entries=>{
+        for(const entry of entries)if(entry.isIntersecting&&!reduce.matches&&!document.hidden){
+          revealOnce(entry.target,880);observer.unobserve(entry.target);
+        }
+      },{threshold:.22});
+      for(const el of getTargets(revealSelector))observer.observe(el);
+    }else for(const el of getTargets(revealSelector))revealOnce(el,880);
+    for(const el of getTargets(hoverSelector)){
+      el.addEventListener("pointerenter",()=>{if(finePointer.matches)decodeText(el,el.matches("header nav a, main .button")?360:520,true);});
+      if(el.matches("header a, main .button"))el.addEventListener("focus",()=>decodeText(el,360,true));
+    }
+    // The mobile navigation may be hidden at load, so animate when opened.
+    menu?.addEventListener("click",()=>{
+      if(nav?.classList.contains("open"))for(const el of nav.querySelectorAll("a"))revealOnce(el,720);
+    });
+  }
+  // Stop promptly when a tab goes to the background, or the visitor changes
+  // accessibility preferences mid-animation. All original text is restored.
+  const stopDecoding=()=>{for(const state of [...animations.values()])state.finish();};
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stopDecoding();});
+  reduce.addEventListener?.("change",()=>{if(reduce.matches)stopDecoding();});
+  startDecrypt();
   const progress=byId("scroll-progress"),hero=document.querySelector(".hero"),photo=document.querySelector(".hero-photo");
   let queued=false;
   function scrollUpdate(){
