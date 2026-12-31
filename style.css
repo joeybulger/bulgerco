@@ -70,3 +70,46 @@
 @media(min-width:1161px){.cap-grid-v11 .capability summary{min-height:300px}}
 @media(min-width:701px) and (max-width:1160px){.cap-grid-v11 .capability summary{min-height:285px}}
 @media(max-width:700px){.cap-grid-v11{grid-template-columns:1fr}.cap-grid-v11 .capability summary{min-height:0}}
+
+/* V1.2 — Company-supplied branding, leadership, contacts and associate archive. */
+.footer-logo{display:block;width:104px;flex-shrink:0;line-height:0}
+.footer-logo img{width:100%;height:auto;object-fit:contain}
+.contact-right .brand-certification{background:#0b141d;padding:0;border:1px solid #27343b;width:min(430px,100%)}
+.store-layout img{background:transparent;padding:0}
+.careers-visual>img{width:100%;height:auto;max-height:700px;aspect-ratio:auto;object-fit:contain;background:#141715}
+.leader-portrait[data-portrait="bulger3"] img{object-fit:contain;object-position:center;padding:10px}
+.leader-portrait[data-portrait="quintana"] img{object-position:center 24%}
+.leader-portrait[data-portrait="carroll"] img{object-position:center 24%}
+.leader-portrait[data-portrait="bulger4"] img{object-position:50% 82%}
+.leader-contact{display:inline-block;margin-top:4px;font-size:12px}
+.contact-directory{margin-top:47px;border-top:1px solid var(--line);padding-top:27px}
+.contact-directory>h3{font-size:clamp(24px,3vw,39px);line-height:1.15;margin-bottom:21px}
+.contact-directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.direct-contact{display:grid;grid-template-columns:76px minmax(0,1fr);gap:17px;align-items:start;min-width:0;background:#1d201f;padding:24px;scroll-margin-top:calc(var(--header) + 20px)}
+.contact-portrait{display:block;aspect-ratio:1;width:76px;border:1px solid var(--line);background:#272a27;overflow:hidden}
+.contact-portrait img{width:100%;height:100%;object-fit:cover}
+#contact-bulger3 .contact-portrait img{object-fit:contain}
+#contact-bulger4 .contact-portrait img{object-position:50% 84%}
+.direct-contact h4{font-size:clamp(18px,2vw,24px);line-height:1.2;margin:0 0 6px}
+.contact-role{font:11px/1.5 var(--mono);color:var(--gold);margin:0 0 12px}
+.contact-links{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.contact-links a{font-size:14px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.contact-links a:hover{color:var(--gold)}
+.associate-photo{max-width:1120px;margin:28px 0 36px;border:1px solid var(--line);background:#151816}
+.associate-photo img{display:block;width:100%;height:auto;object-fit:contain}
+.associate-photo figcaption{padding:11px 16px;font:11px/1.5 var(--mono);color:var(--faint)}
+#newsletters{max-width:none}
+#newsletter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.newsletter-card{display:flex;align-items:flex-start;gap:19px;min-width:0;padding:19px;border:1px solid var(--line);background:#1c201d}
+.newsletter-cover{display:block;flex:0 0 clamp(95px,12vw,155px);border:1px solid var(--line);transition:border-color .2s}
+.newsletter-cover:hover{border-color:var(--gold)}
+.newsletter-cover img{width:100%;height:auto;aspect-ratio:612/792;object-fit:contain}
+.newsletter-body{min-width:0;flex:1}
+.newsletter-body .micro{font-size:10px;color:var(--gold);margin:0 0 6px}
+.newsletter-body h3{font-size:clamp(20px,2.1vw,26px);line-height:1.15;margin:0 0 10px}
+.newsletter-body>p:not(.micro){font-size:14px;margin-bottom:15px}
+.newsletter-body .actions{gap:8px;flex-wrap:wrap}
+.newsletter-body .button{padding:9px 12px;min-height:36px;font-size:10px;white-space:normal}
+@media(max-width:1050px){#newsletter-list{grid-template-columns:1fr}.newsletter-card{max-width:760px}.newsletter-cover{flex-basis:145px}}
+@media(max-width:730px){.contact-directory-grid{grid-template-columns:1fr}.direct-contact{padding:17px 14px;gap:13px;grid-template-columns:64px minmax(0,1fr)}.contact-portrait{width:64px}.footer-logo{width:91px}.newsletter-cover{flex-basis:120px}}
+@media(max-width:470px){.newsletter-card{padding:12px;gap:12px}.newsletter-cover{flex-basis:91px}.newsletter-body h3{font-size:19px}.newsletter-body .actions{flex-direction:column;align-items:stretch}.newsletter-body .button{width:100%}.direct-contact h4{font-size:19px}.contact-links a{font-size:13px}.leader-portrait[data-portrait="bulger3"] img{padding:6px}}

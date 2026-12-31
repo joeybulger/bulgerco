@@ -81,8 +81,10 @@
   document.querySelectorAll("[data-portrait]").forEach(panel=>{
     const key=panel.dataset.portrait, file=content.portraits?.[key];
     if(!safeFile(file,[".jpg",".jpeg",".webp",".png"]))return;
+    const previous=panel.querySelector("img");
+    if(previous?.getAttribute("src")===file)return;
     const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.alt=panel.parentElement.querySelector("h3")?.textContent||"Leadership portrait";
-    img.addEventListener("load",()=>{panel.querySelector(".initials")?.setAttribute("hidden","");panel.querySelector(".portrait-note")?.setAttribute("hidden","");});
+    img.addEventListener("load",()=>{previous?.remove();panel.querySelector(".initials")?.setAttribute("hidden","");panel.querySelector(".portrait-note")?.setAttribute("hidden","");});
     img.addEventListener("error",()=>img.remove());img.src=file;panel.append(img);
   });
   document.querySelectorAll("[data-document]").forEach(panel=>{
@@ -110,11 +112,21 @@
     newsletters.replaceChildren();
     for(const entry of content.newsletters.slice(0,36)){
       if(!safeFile(entry?.file,[".pdf"]))continue;
-      const article=document.createElement("article");article.className="bulletin";
-      const date=document.createElement("p");date.className="micro";date.textContent=entry.date||"";
-      const title=document.createElement("h3");title.textContent=entry.title||"Associate newsletter";
-      const a=document.createElement("a");a.className="button";a.href=entry.file;a.download="";a.textContent="Download newsletter ↓";
-      article.append(date,title,a);newsletters.append(article);
+      const article=document.createElement("article");article.className="newsletter-card";
+      const titleText=entry.title||"Associate newsletter";
+      if(safeFile(entry.cover,[".jpg",".jpeg",".webp",".png"])){
+        const coverLink=document.createElement("a");coverLink.className="newsletter-cover";coverLink.href=entry.file;coverLink.target="_blank";coverLink.rel="noopener";coverLink.setAttribute("aria-label","View "+titleText+" (PDF)");
+        const image=document.createElement("img");image.loading="lazy";image.decoding="async";image.alt=titleText+" cover";image.src=entry.cover;coverLink.append(image);article.append(coverLink);
+      }
+      const body=document.createElement("div");body.className="newsletter-body";
+      const date=document.createElement("p");date.className="micro";
+      date.textContent=(entry.date||"")+(Number.isInteger(entry.pages)&&entry.pages>0?" · "+entry.pages+" pages":"");
+      const title=document.createElement("h3");title.textContent=titleText;
+      const description=document.createElement("p");description.textContent=entry.description||"";
+      const actions=document.createElement("div");actions.className="actions";
+      const view=document.createElement("a");view.className="button";view.href=entry.file;view.target="_blank";view.rel="noopener";view.textContent="View PDF ↗";
+      const download=document.createElement("a");download.className="button button-primary";download.href=entry.file;download.download="";download.textContent="Download ↓";
+      actions.append(view,download);body.append(date,title);if(entry.description)body.append(description);body.append(actions);article.append(body);newsletters.append(article);
     }
   }
 })();
