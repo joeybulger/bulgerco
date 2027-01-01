@@ -1,0 +1,3 @@
+BOARHOG V1.7.1 — Store mockup preview blur
+
+Replace only store.html in the root of bulgerco.com. Six product previews (men’s and women’s polos, T-shirts and fleeces) are visually blurred by CSS. Product titles, proposed color and size selections, navigation and all other pages are unchanged. No image uploads or deletions needed. Original image files remain available via direct URLs; this is a visual teaser rather than a privacy redaction.
