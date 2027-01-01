@@ -1,0 +1,22 @@
+BOARHOG V1.7 — incremental GitHub Pages update
+
+REQUIRES the existing V1.6.4 site (including earlier image and document assets).
+1. Extract the ZIP, then upload the 13 website files to the root of the existing bulgerco.com repository.
+2. Replace index.html, employees.html, features.html, store.html, privacy.html, style.css and site.js.
+3. Upload the six new store-*.webp merchandise mockup images.
+4. Commit the changes. No CNAME, DNS, domain, content.js, existing PDF, existing photo or map asset changes are required.
+5. V1.7_UPLOAD.txt is instructions only; it does not need to be uploaded.
+6. If desired, delete the now-unused market.js file after deployment. The new pages do not reference it.
+
+V1.7
+- Removed Market Intelligence and Technical Execution filters. Engineering & Test Environments first; merged Surface & Subsurface Platforms.
+- Moved the core competencies draft blurb and download into Core Competencies, removed duplicate contract cards, and standardized PDF preview/download links.
+- Added exact contracting ID copy buttons.
+- General business inquiries: info@boarhogllc.com and (760) 845-0665; Joseph Bulger III labeled Business Development Lead / Founder; recruitment email retained; headquarters below careers; removed Office Directions; added corporate social links.
+- Added public off-the-clock media submission prompt to Current Employees.
+- Clipped orange buttons including compact joeybulger.com link; retained/strengthened active navigation and progress bar; added animated map marker reveal, careers indicator, and footer Back to top.
+- All five visible copyrights show 2027.
+- Added six AI-generated, illustrative merchandise product concepts only; proposed size/color selections; no pricing, inventory, checkout or ordering.
+- No vCards or photo lightboxes added.
+
+Local HTML, asset/link, PDF and JavaScript simulation checks passed. Full live browser rendering could not be tested because the local Chromium binary is unavailable. Mailboxes and external websites were not verified; review those destinations and merchandise artwork before public release.

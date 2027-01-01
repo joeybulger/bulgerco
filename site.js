@@ -37,7 +37,7 @@
     if(byId("company-age"))byId("company-age").textContent=b.years+"Y "+String(b.days).padStart(3,"0")+"D";
     if(byId("years-metric"))byId("years-metric").textContent=b.years+"+";
     if(byId("company-age-clock"))byId("company-age-clock").textContent=clocks[0].timeFormat.format(now)+" PT";
-    if(byId("copyright-year"))byId("copyright-year").textContent=b.year;
+    if(byId("copyright-year"))byId("copyright-year").textContent="2027";
     if(byId("fiscal-year"))byId("fiscal-year").textContent="FY"+b.fy;
   }
   time();setInterval(time,1000);
@@ -113,10 +113,10 @@
     state.frame=requestAnimationFrame(paint);
   }
 
-  // Static headings and labels only. Dynamic market figures, clocks, body copy,
+  // Static headings and labels only. Clocks and body copy,
   // links' destinations, menu state, and the careers control remain functional.
   const introSelector=".hero h1";
-  const revealSelector="main h1:not(.hero h1), #capabilities h2, #experience h2, #careers h2, #leadership h2, #contact h2, #resources-heading, #partners-heading, .market-header h3, #community-heading, #newsletters h2";
+  const revealSelector="main h1:not(.hero h1), #capabilities h2, #experience h2, #careers h2, #leadership h2, #contact h2, #resources-heading, #partners-heading, #community-heading, #newsletters h2";
   const getTargets=selector=>Array.from(document.querySelectorAll(selector));
   function revealOnce(el,duration){
     if(hasScrambled.has(el)||reduce.matches||document.hidden||!el.getClientRects().length)return;
@@ -155,6 +155,8 @@
   function scrollUpdate(){
     queued=false;
     updateActiveNav();
+    const header=document.querySelector(".site-header");
+    if(header)document.documentElement.style.setProperty("--progress-top",header.getBoundingClientRect().height+"px");
     const max=document.documentElement.scrollHeight-innerHeight;
     if(progress)progress.style.transform="scaleX("+Math.max(0,Math.min(1,max>0?scrollY/max:0))+")";
     if(photo&&hero&&!reduce.matches&&innerWidth>870){
@@ -162,9 +164,26 @@
     }
   }
   addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(scrollUpdate);}},{passive:true});addEventListener("resize",scrollUpdate,{passive:true});scrollUpdate();
-  document.querySelectorAll(".exp-filter").forEach(b=>b.addEventListener("click",()=>{
-    document.querySelectorAll(".exp-filter").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
-    document.querySelectorAll(".experience-item").forEach(x=>{x.hidden=b.dataset.filter!=="all"&&x.dataset.platform!==b.dataset.filter;});
+  // Copy exact public contracting identifiers without outbound services.
+  function legacyCopy(value){
+    const active=document.activeElement, field=document.createElement("textarea");
+    field.value=value;field.readOnly=true;field.className="copy-fallback";
+    document.body.append(field);field.select();field.setSelectionRange(0,field.value.length);
+    let ok=false;
+    try{ok=document.execCommand("copy");}catch{}
+    field.remove();active?.focus({preventScroll:true});return ok;
+  }
+  const copyTimers=new WeakMap();
+  document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+    const value=button.dataset.copy,label=button.querySelector(".copy-label"),status=byId("copy-status");
+    let ok=false;
+    try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(value);ok=true;}}catch{}
+    if(!ok)ok=legacyCopy(value);
+    clearTimeout(copyTimers.get(button));
+    label.textContent=ok?"Copied":"Unavailable";
+    button.classList.toggle("copied",ok);
+    if(status)status.textContent=ok?value+" copied to clipboard.":"Clipboard unavailable. Select and copy "+value+" manually.";
+    copyTimers.set(button,setTimeout(()=>{label.textContent="Copy";button.classList.remove("copied");},2200));
   }));
   // Permit only same-directory, plain filenames in editable public-content fields.
   const safeFile=(name,extensions)=>typeof name==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9._ -]*$/.test(name)&&!name.includes("..")&&extensions.some(e=>name.toLowerCase().endsWith(e));
@@ -214,8 +233,8 @@
       const title=document.createElement("h3");title.textContent=titleText;
       const description=document.createElement("p");description.textContent=entry.description||"";
       const actions=document.createElement("div");actions.className="actions";
-      const view=document.createElement("a");view.className="button";view.href=entry.file;view.target="_blank";view.rel="noopener";view.textContent="View PDF ↗";
-      const download=document.createElement("a");download.className="button button-primary";download.href=entry.file;download.download="";download.textContent="Download ↓";
+      const view=document.createElement("a");view.className="button";view.href=entry.file;view.target="_blank";view.rel="noopener";view.textContent="Preview PDF ↗";
+      const download=document.createElement("a");download.className="button button-primary";download.href=entry.file;download.download="";download.textContent="Download PDF ↓";
       actions.append(view,download);body.append(date,title);if(entry.description)body.append(description);body.append(actions);article.append(body);newsletters.append(article);
     }
   }
