@@ -1,0 +1,11 @@
+BOARHOG V1.7.2 REVISED — Core competencies & associate terminology
+
+Requires the existing V1.7 site. Includes the V1.7.1 store blur and V1.7.2 core competencies update.
+
+1. Extract ZIP and upload all five HTML files and the included PDF to the existing bulgerco.com repository root, replacing files of the same names.
+2. Commit changes. No CSS, JS, images, or DNS changes are required.
+3. The Current Associates page deliberately retains its existing employees.html filename for link compatibility.
+4. The instructions file is for reference only; it does not need to be uploaded.
+
+All public-facing website uses of employee/employees have been changed to associate/associates, including navigation, the page title, headline, 40+ Associates metric and the feature archive back link. The new core competencies PDF already uses neither term and is unchanged. Previously supplied certificates, contracts and other original documents are unchanged.
+Review the updated capability statements and named programs for company public-release approval before deployment.
