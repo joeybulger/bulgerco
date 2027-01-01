@@ -1,0 +1,8 @@
+BOARHOG V1.7.3 - Hero logo update
+Requires V1.7.2 Revised (includes all associate terminology).
+1. Extract the ZIP.
+2. Upload index.html and boarhog-hero-shields.webp to the root of the existing bulgerco.com GitHub repository, replacing both.
+3. Commit the changes.
+
+The exact supplied transparent WebP is included with no image modification. The homepage references the same asset with an updated cache-busting query and correct dimensions. All other homepage content and existing website files remain unchanged.
+This instructions file is not required for upload.
