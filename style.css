@@ -77,7 +77,7 @@
 .contact-right .brand-certification{background:#0b141d;padding:0;border:1px solid #27343b;width:min(430px,100%)}
 .store-layout img{background:transparent;padding:0}
 .careers-visual>img{width:100%;height:auto;max-height:700px;aspect-ratio:auto;object-fit:contain;background:#0c1724}
-.leader-portrait[data-portrait="bulger3"] img{object-fit:contain;object-position:center;padding:10px}
+.leader-portrait[data-portrait="bulger3"] img{object-fit:cover;object-position:center 24%;padding:0}
 .leader-portrait[data-portrait="quintana"] img{object-position:center 24%}
 .leader-portrait[data-portrait="carroll"] img{object-position:center 24%}
 .leader-portrait[data-portrait="bulger4"] img{object-position:50% 82%}
@@ -112,7 +112,7 @@
 .newsletter-body .button{padding:9px 12px;min-height:36px;font-size:10px;white-space:normal}
 @media(max-width:1050px){#newsletter-list{grid-template-columns:1fr}.newsletter-card{max-width:760px}.newsletter-cover{flex-basis:145px}}
 @media(max-width:730px){.contact-directory-grid{grid-template-columns:1fr}.direct-contact{padding:17px 14px;gap:13px;grid-template-columns:64px minmax(0,1fr)}.contact-portrait{width:64px}.footer-logo{width:91px}.newsletter-cover{flex-basis:120px}}
-@media(max-width:470px){.newsletter-card{padding:12px;gap:12px}.newsletter-cover{flex-basis:91px}.newsletter-body h3{font-size:19px}.newsletter-body .actions{flex-direction:column;align-items:stretch}.newsletter-body .button{width:100%}.direct-contact h4{font-size:19px}.contact-links a{font-size:13px}.leader-portrait[data-portrait="bulger3"] img{padding:6px}}
+@media(max-width:470px){.newsletter-card{padding:12px;gap:12px}.newsletter-cover{flex-basis:91px}.newsletter-body h3{font-size:19px}.newsletter-body .actions{flex-direction:column;align-items:stretch}.newsletter-body .button{width:100%}.direct-contact h4{font-size:19px}.contact-links a{font-size:13px}.leader-portrait[data-portrait="bulger3"] img{padding:0}}
 
 /* V1.3 — recruitment, contracting resources and contact integration */
 .nav a.nav-cta{background:var(--gold);color:#0c1621;font-weight:850;padding:10px 16px;border:1px solid var(--gold);letter-spacing:.045em;transition:background .2s,color .2s}
@@ -368,3 +368,6 @@ body:not(.js-ready) .copy-code{display:none}
 @media(max-width:900px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-submission{grid-template-columns:1fr}.feature-submission .button{justify-self:start}}
 @media(max-width:560px){.product-grid{grid-template-columns:1fr}.store-intro>img{max-width:150px;justify-self:start}.product-info{padding:16px}.core-download .actions{width:100%}.footer-tools{justify-content:flex-start;gap:12px}.footer-head{align-items:center}.contact-card .social-links a{flex:1 0 auto;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.geo[open] .map-marker,.careers-indicator{animation:none}.nav a.nav-cta::before{animation:none}}
+
+/* V1.7.4: dual competency labels */
+.cap-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:100%}

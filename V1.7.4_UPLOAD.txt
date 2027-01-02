@@ -1,0 +1,10 @@
+BOARHOG V1.7.4 - Homepage, portrait and competency update
+Requires V1.7.3 (and V1.7.2 Revised). 
+
+1. Extract the archive.
+2. Upload index.html, style.css, joseph-bulger-iii.webp, and Boarhog_Core_Competencies_Draft.pdf to the root of the existing bulgerco.com repository. Replace the existing files.
+3. Commit. No other files need to change. V1.7.4_UPLOAD.txt is instructions only.
+
+The hero headline is now ENGINEERING FOR THE FLEET. Joseph Bulger III's new portrait is the exact supplied WebP, framed to match the other leader photos. AEGIS Tech Rep and PMW-160 CANES & Afloat Networks show dual Cyber and Engineering categories on the homepage and in the core competencies PDF. The PMW-160 summary now includes cyber support. The existing hero logo, all nine competencies, associate terminology, and V1.7.1 store blur are retained. 
+
+The core competencies PDF remains a draft for company public-release review.
